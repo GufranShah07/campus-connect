@@ -15,13 +15,6 @@ A server-side web application built with **Node.js + Express.js** (EJS templates
 | Error handling | `middleware/errorHandlers.js`: 404 + central handler (HTML for browsers, JSON for `/api`) |
 | Deployment | Render (`render.yaml` included) |
 
-## Run locally
-
-```bash
-npm install
-npm start          # http://localhost:3000
-npm run dev        # auto-restart on file change (Node 18+)
-```
 
 ## Routes
 
@@ -48,32 +41,6 @@ curl -X POST http://localhost:3000/api/registrations \
   -H "Content-Type: application/json" \
   -d '{"name":"Test User","email":"t@x.com","phone":"9123456789","year":"SY","event":"hackathon","terms":"true"}'
 ```
-
-## Deploy on Render (free)
-
-1. Create a GitHub repo and push this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "CampusConnect Express app"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/campus-connect.git
-   git push -u origin main
-   ```
-2. Go to https://render.com and sign in with GitHub.
-3. **New +** then **Web Service**, then pick your `campus-connect` repo.
-4. Settings (auto-filled from `render.yaml` if you use *Blueprint*):
-   - Runtime: **Node**
-   - Build command: `npm install`
-   - Start command: `npm start`
-   - Instance type: **Free**
-   - Environment variable: `NODE_ENV=production`
-5. Click **Create Web Service**. After the build finishes you get a public URL such as `https://campus-connect.onrender.com`.
-6. Verify: open `/`, `/registrations/new`, and `/api/health` on the live URL.
-
-The app reads `process.env.PORT`, which Render sets automatically.
-
-> **Note:** free hosts have an ephemeral disk, so saved registrations reset on redeploy or restart, and the free service sleeps after inactivity (first request can take about 50 s). For permanent data, replace `models/store.js` with MongoDB Atlas or PostgreSQL.
 
 ## Project structure
 
