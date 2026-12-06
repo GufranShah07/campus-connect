@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <h1>Upcoming Campus Events</h1>
+  <p>Browse events and secure your spot. <strong><%= total %></strong> registration<%= total === 1 ? '' : 's' %> so far.</p>
+  <a class="btn" href="/registrations/new">Register now</a>
+</section>
+
+<section class="grid">
+  <% events.forEach(function (e) { %>
+    <article class="card">
+      <h3><%= e.name %></h3>
+      <p class="meta"><%= e.date %> &middot; <%= e.venue %></p>
+      <p><%= e.blurb %></p>
+      <div class="actions">
+        <a class="btn small" href="/registrations/new?event=<%= e.id %>">Register</a>
+        <a class="btn small ghost" href="/registrations?event=<%= e.id %>">Attendees</a>
+      </div>
+    </article>
+  <% }) %>
+</section>
+<%- include('partials/footer') %>

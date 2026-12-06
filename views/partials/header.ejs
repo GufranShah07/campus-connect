@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | CampusConnect</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/">Campus<span>Connect</span></a>
+    <nav>
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+      <a href="/registrations/new" class="<%= currentPath === '/registrations/new' ? 'active' : '' %>">Register</a>
+      <a href="/registrations" class="<%= currentPath === '/registrations' ? 'active' : '' %>">Registrations</a>
+      <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">About</a>
+    </nav>
+  </div>
+</header>
+<main class="container">

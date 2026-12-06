@@ -1,0 +1,83 @@
+:root {
+  --bg: #f5f7fb;
+  --ink: #1d2433;
+  --muted: #5d6b82;
+  --brand: #3558d6;
+  --brand-dark: #2745b0;
+  --danger: #c0392b;
+  --ok: #1e8449;
+  --card: #fff;
+  --line: #dfe5ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.container { width: min(960px, 92%); margin: 0 auto; }
+main.container { flex: 1; padding: 1.5rem 0 3rem; }
+
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: .9rem 0; flex-wrap: wrap; gap: .5rem; }
+.brand { font-weight: 800; font-size: 1.3rem; color: var(--ink); text-decoration: none; }
+.brand span { color: var(--brand); }
+nav a { margin-left: 1rem; color: var(--muted); text-decoration: none; font-weight: 500; }
+nav a:hover, nav a.active { color: var(--brand); }
+
+.hero { text-align: center; padding: 2.2rem 1rem; }
+.hero h1 { margin: 0 0 .4rem; font-size: 2rem; }
+.hero p { color: var(--muted); margin-bottom: 1.2rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; }
+.card h3 { margin: 0 0 .2rem; }
+.meta { color: var(--muted); font-size: .9rem; margin: 0 0 .6rem; }
+
+.btn {
+  display: inline-block; background: var(--brand); color: #fff; border: 0;
+  padding: .65rem 1.2rem; border-radius: 8px; font-size: 1rem; cursor: pointer;
+  text-decoration: none; font-weight: 600;
+}
+.btn:hover { background: var(--brand-dark); }
+.btn.small { padding: .4rem .8rem; font-size: .9rem; }
+.btn.ghost { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+.btn.ghost:hover { background: #eaf0ff; }
+.btn.danger { background: var(--danger); }
+.actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .8rem; }
+.actions form { margin: 0; }
+
+.form { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem; display: grid; gap: 1rem; }
+.form label { display: grid; gap: .3rem; font-weight: 600; }
+.form input[type=text], .form input[type=email], .form input[type=tel], .form select, .form textarea {
+  padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 400;
+}
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid #b9c8f7; border-color: var(--brand); }
+.form .invalid { border-color: var(--danger); background: #fff6f5; }
+.form .check { display: flex; align-items: center; gap: .5rem; font-weight: 400; }
+.err { color: var(--danger); font-weight: 500; }
+
+.alert { padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+.alert ul { margin: .4rem 0 0 1.2rem; padding: 0; }
+.alert.error { background: #fdecea; border: 1px solid #f5c6c0; color: #7a1f14; }
+.alert.success { background: #e8f6ee; border: 1px solid #b7e1c8; color: #14532d; }
+
+.table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.table th, .table td { padding: .65rem .9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table thead th { background: #eef2fb; }
+.table tr:last-child td, .table tr:last-child th { border-bottom: 0; }
+.filter { margin: .5rem 0 1rem; }
+.filter select { padding: .5rem; border-radius: 8px; border: 1px solid var(--line); }
+.empty { color: var(--muted); }
+code { background: #eef2fb; padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+
+.error-page { text-align: center; padding: 3rem 0; }
+.error-page h1 { font-size: 4rem; margin: 0; color: var(--brand); }
+.error-page pre { text-align: left; overflow: auto; background: #1d2433; color: #e6edf7; padding: 1rem; border-radius: 8px; font-size: .8rem; }
+
+.site-footer { border-top: 1px solid var(--line); background: #fff; padding: 1rem 0; color: var(--muted); font-size: .9rem; text-align: center; }

@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<section class="error-page">
+  <h1><%= status %></h1>
+  <p><%= message %></p>
+  <% if (stack) { %><pre><%= stack %></pre><% } %>
+  <a class="btn" href="/">Back to home</a>
+</section>
+<%- include('partials/footer') %>

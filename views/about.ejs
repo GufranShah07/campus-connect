@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<h1>About this project</h1>
+<p>CampusConnect is a server-side web application built with <strong>Node.js</strong> and <strong>Express.js</strong> to demonstrate core back-end concepts.</p>
+
+<table class="table">
+  <thead><tr><th>Concept</th><th>Where it is shown</th></tr></thead>
+  <tbody>
+    <tr><td>Routing</td><td><code>routes/pages.js</code>, <code>routes/registrations.js</code>, <code>routes/api.js</code> (express.Router, route params, query strings)</td></tr>
+    <tr><td>Middleware</td><td>Custom logger and security headers, built-in body parsers, <code>router.param</code>, <code>requireJson</code></td></tr>
+    <tr><td>Static files</td><td><code>public/</code> served with <code>express.static</code> (CSS and JS)</td></tr>
+    <tr><td>Form processing</td><td><code>POST /registrations</code> with <code>express.urlencoded</code>, Post/Redirect/Get</td></tr>
+    <tr><td>Validation</td><td><code>validators/registration.js</code> (express-validator, shared by form and API)</td></tr>
+    <tr><td>Error handling</td><td><code>middleware/errorHandlers.js</code> (404 + central handler; HTML or JSON)</td></tr>
+    <tr><td>REST API</td><td><code>/api/events</code>, <code>/api/registrations</code>, <code>/api/health</code></td></tr>
+  </tbody>
+</table>
+
+<p>Try the error page: <a href="/trigger-error">/trigger-error</a> or <a href="/no-such-page">/no-such-page</a>.</p>
+<%- include('partials/footer') %>

@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<h1>Registrations</h1>
+
+<form method="GET" action="/registrations" class="filter">
+  <select name="event" onchange="this.form.submit()">
+    <option value="">All events</option>
+    <% events.forEach(function (e) { %>
+      <option value="<%= e.id %>" <%= filter === e.id ? 'selected' : '' %>><%= e.name %></option>
+    <% }) %>
+  </select>
+  <noscript><button class="btn small" type="submit">Filter</button></noscript>
+</form>
+
+<% if (registrations.length === 0) { %>
+  <p class="empty">No registrations yet. <a href="/registrations/new">Be the first!</a></p>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>#</th><th>Name</th><th>Year</th><th>Event</th><th></th></tr></thead>
+    <tbody>
+      <% registrations.forEach(function (r) { %>
+        <tr>
+          <td><%= r.id %></td>
+          <td><%= r.name %></td>
+          <td><%= r.year %></td>
+          <td><%= getEvent(r.event) ? getEvent(r.event).name : r.event %></td>
+          <td><a href="/registrations/<%= r.id %>">View</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('partials/footer') %>

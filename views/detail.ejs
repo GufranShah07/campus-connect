@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<% if (created) { %>
+  <div class="alert success">Registration successful! Your registration ID is <strong>#<%= r.id %></strong>.</div>
+<% } %>
+<h1>Registration #<%= r.id %></h1>
+
+<table class="table">
+  <tr><th>Name</th><td><%= r.name %></td></tr>
+  <tr><th>Email</th><td><%= r.email %></td></tr>
+  <tr><th>Mobile</th><td><%= r.phone %></td></tr>
+  <tr><th>Year</th><td><%= r.year %></td></tr>
+  <tr><th>Event</th><td><%= event ? event.name + ' (' + event.date + ', ' + event.venue + ')' : r.event %></td></tr>
+  <tr><th>Message</th><td><%= r.message || '-' %></td></tr>
+  <tr><th>Registered at</th><td><%= new Date(r.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) %></td></tr>
+</table>
+
+<div class="actions">
+  <a class="btn ghost" href="/registrations">Back to list</a>
+  <form method="POST" action="/registrations/<%= r.id %>/delete" data-confirm="Cancel this registration?">
+    <button class="btn danger" type="submit">Cancel registration</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+<h1>Event Registration</h1>
+
+<% if (Object.keys(errors).length) { %>
+  <div class="alert error">
+    <strong>Please fix the following:</strong>
+    <ul>
+      <% Object.values(errors).forEach(function (e) { %><li><%= e.msg %></li><% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<form method="POST" action="/registrations" class="form" novalidate>
+  <label>Full name
+    <input type="text" name="name" value="<%= old.name || '' %>" class="<%= errors.name ? 'invalid' : '' %>">
+    <% if (errors.name) { %><small class="err"><%= errors.name.msg %></small><% } %>
+  </label>
+
+  <label>Email
+    <input type="email" name="email" value="<%= old.email || '' %>" class="<%= errors.email ? 'invalid' : '' %>">
+    <% if (errors.email) { %><small class="err"><%= errors.email.msg %></small><% } %>
+  </label>
+
+  <label>Mobile number
+    <input type="tel" name="phone" value="<%= old.phone || '' %>" maxlength="10" class="<%= errors.phone ? 'invalid' : '' %>">
+    <% if (errors.phone) { %><small class="err"><%= errors.phone.msg %></small><% } %>
+  </label>
+
+  <label>Year of study
+    <select name="year" class="<%= errors.year ? 'invalid' : '' %>">
+      <option value="">-- select --</option>
+      <% years.forEach(function (y) { %>
+        <option value="<%= y %>" <%= old.year === y ? 'selected' : '' %>><%= y %></option>
+      <% }) %>
+    </select>
+    <% if (errors.year) { %><small class="err"><%= errors.year.msg %></small><% } %>
+  </label>
+
+  <label>Event
+    <select name="event" class="<%= errors.event ? 'invalid' : '' %>">
+      <option value="">-- select --</option>
+      <% events.forEach(function (e) { %>
+        <option value="<%= e.id %>" <%= old.event === e.id ? 'selected' : '' %>><%= e.name %> (<%= e.date %>)</option>
+      <% }) %>
+    </select>
+    <% if (errors.event) { %><small class="err"><%= errors.event.msg %></small><% } %>
+  </label>
+
+  <label>Message (optional)
+    <textarea name="message" rows="3" maxlength="250" class="<%= errors.message ? 'invalid' : '' %>"><%= old.message || '' %></textarea>
+    <% if (errors.message) { %><small class="err"><%= errors.message.msg %></small><% } %>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" name="terms" <%= old.terms ? 'checked' : '' %>>
+    I agree to follow the event rules and code of conduct
+  </label>
+  <% if (errors.terms) { %><small class="err"><%= errors.terms.msg %></small><% } %>
+
+  <button class="btn" type="submit">Submit registration</button>
+</form>
+<%- include('partials/footer') %>
